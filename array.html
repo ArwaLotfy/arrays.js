@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arrayflix</title>
+  <link rel="icon" href="https://fav.farm/🎬" />
+</head>
+<body>
+  <p><em>Check the JavaScript Console for results</em> 🎥</p>
+  <script>
+    const movies = [
+      { title: 'Inception', director: 'Christopher Nolan', year: 2010, duration: 148 },
+      { title: 'The Godfather', director: 'Francis Ford Coppola', year: 1972, duration: 175 },
+      { title: 'Pulp Fiction', director: 'Quentin Tarantino', year: 1994, duration: 154 },
+      { title: 'The Dark Knight', director: 'Christopher Nolan', year: 2008, duration: 152 },
+      { title: 'Forrest Gump', director: 'Robert Zemeckis', year: 1994, duration: 142 },
+      { title: 'The Matrix', director: 'Lana Wachowski', year: 1999, duration: 136 },
+      { title: 'Interstellar', director: 'Christopher Nolan', year: 2014, duration: 169 },
+      { title: 'Fight Club', director: 'David Fincher', year: 1999, duration: 139 },
+      { title: 'Parasite', director: 'Bong Joon-ho', year: 2019, duration: 132 },
+      { title: 'Whiplash', director: 'Damien Chazelle', year: 2014, duration: 106 }
+    ];
+
+    const actors = [
+      'DiCaprio, Leonardo', 'Pitt, Brad', 'Johansson, Scarlett', 'Washington, Denzel',
+      'Roberts, Julia', 'Reeves, Keanu', 'Downey Jr., Robert', 'Portman, Natalie',
+      'Lawrence, Jennifer', 'Gosling, Ryan', 'Hanks, Tom', 'Bale, Christian'
+    ];
+
+    const ninetiesMovies = movies.filter(movie => movie.year >= 1990 && movie.year < 2000);
+    console.table(ninetiesMovies);
+
+    const movieTitles = movies.map(movie => movie.title);
+    console.log(movieTitles);
+
+    const sortedByYear = movies.sort((a, b) => a.year - b.year);
+    console.table(sortedByYear);
+
+    const totalDuration = movies.reduce((total, movie) => total + movie.duration, 0);
+    console.log(totalDuration);
+
+    const longestMovies = movies.sort((a, b) => b.duration - a.duration);
+    console.table(longestMovies);
+
+    const actorsAlpha = actors.sort((a, b) => {
+      const [aLast] = a.split(', ');
+      const [bLast] = b.split(', ');
+      return aLast.localeCompare(bLast);
+    });
+    console.log(actorsAlpha);
+  </script>
+</body>
+</html>
